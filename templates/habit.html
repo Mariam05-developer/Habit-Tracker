@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "macros.html" import toggle_buttons %}
+
+{% block content %}
+<p><a href="{{ url_for('index') }}">← All habits</a></p>
+<h1>{{ habit.name }}</h1>
+
+<div class="card">
+  <p>Current streak: <strong>{{ habit.current }}</strong> {{ habit.unit }}(s)</p>
+  <p>Longest streak: <strong>{{ habit.longest }}</strong> {{ habit.unit }}(s)</p>
+  <p>Completion rate: <strong>{{ habit.rate }}%</strong></p>
+  {{ toggle_buttons(habit, 'habit') }}
+</div>
+
+<div class="card">
+  <h2>Last 26 weeks</h2>
+  <p>Blue means done, gray means missed, outlined means not tracked yet.</p>
+  <div class="heatmap {{ habit.frequency }}">
+    {% for square in squares %}
+    <div class="square {{ square.status }}" title="{{ square.date }}: {{ square.status }}"></div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Completion by month</h2>
+  <div class="chart">
+    {% for bar in months %}
+    <div class="column">
+      <span>{{ bar.percent }}%</span>
+      <div class="bar" style="height: {{ bar.percent * 0.8 }}%"></div>
+      <span>{{ bar.label }}</span>
+    </div>
+    {% else %}
+    <p>Nothing to show yet.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<details class="card">
+  <summary>Delete habit</summary>
+  <p>This also deletes its history.</p>
+  <form method="post" action="{{ url_for('delete', habit_id=habit.id) }}">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <button>Delete</button>
+  </form>
+</details>
+{% endblock %}

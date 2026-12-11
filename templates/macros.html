@@ -1,0 +1,15 @@
+{# The row of 7 buttons used on both pages #}
+{% macro toggle_buttons(habit, page) %}
+<div class="buttons">
+  {% for item in habit.recent %}
+  <form method="post" action="{{ url_for('toggle', habit_id=habit.id) }}">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <input type="hidden" name="date" value="{{ item.date }}">
+    <input type="hidden" name="page" value="{{ page }}">
+    <button class="{{ 'done' if item.done }}" aria-pressed="{{ 'true' if item.done else 'false' }}">
+      {{ item.top }}<br>{{ item.bottom }}<br>{{ '✓' if item.done else '·' }}
+    </button>
+  </form>
+  {% endfor %}
+</div>
+{% endmacro %}

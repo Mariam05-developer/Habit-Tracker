@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "macros.html" import toggle_buttons %}
+
+{% block content %}
+<h1>Habit Tracker</h1>
+<p>{{ today.strftime('%A, %B %d, %Y') }}</p>
+
+<form class="card" method="post" action="{{ url_for('add_habit') }}">
+  <input type="hidden" name="token" value="{{ session.token }}">
+  <input name="name" placeholder="New habit" aria-label="Habit name" maxlength="80" required>
+  <select name="frequency" aria-label="How often">
+    <option value="daily">Daily</option>
+    <option value="weekly">Weekly</option>
+  </select>
+  <button>Add</button>
+</form>
+
+{% for habit in habits %}
+<div class="card">
+  <h2><a href="{{ url_for('habit_page', habit_id=habit.id) }}">{{ habit.name }}</a></h2>
+  <p>{{ habit.frequency|capitalize }} · {{ habit.current }}-{{ habit.unit }} streak · best {{ habit.longest }} · {{ habit.rate }}% completion</p>
+  {{ toggle_buttons(habit, 'index') }}
+</div>
+{% else %}
+<p>No habits yet. Add one above.</p>
+{% endfor %}
+
+{% if overview %}
+<div class="card">
+  <h2>Daily habits, last 30 days</h2>
+  <p>Percentage of daily habits completed each day. Hover over a bar for details.</p>
+  <div class="chart overview">
+    {% for bar in overview %}
+    <div class="column" title="{{ bar.label }}: {{ bar.percent }}%">
+      <div class="bar" style="height: {{ bar.percent }}%"></div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="range"><span>{{ overview[0].label }}</span><span>{{ overview[-1].label }}</span></p>
+  <details>
+    <summary>View as table</summary>
+    <table>
+      <tr><th>Day</th><th>Completed</th></tr>
+      {% for bar in overview %}
+      <tr><td>{{ bar.label }}</td><td>{{ bar.percent }}%</td></tr>
+      {% endfor %}
+    </table>
+  </details>
+</div>
+{% endif %}
+{% endblock %}

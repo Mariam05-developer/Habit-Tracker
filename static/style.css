@@ -1,0 +1,71 @@
+:root {
+  color-scheme: light dark;
+  --blue: #2a78d6;
+  --gray: #dddcd6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --blue: #3987e5;
+    --gray: #3a3a36;
+  }
+}
+
+body {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+}
+
+h2 { margin-top: 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+
+.card {
+  display: block;
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+input, select, button { font: inherit; padding: 6px 10px; }
+
+/* Day / week buttons */
+.buttons { display: flex; gap: 4px; }
+.buttons form { flex: 1; }
+.buttons button {
+  width: 100%;
+  padding: 6px 0;
+  border: 1px solid var(--gray);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.buttons button.done { background: var(--blue); border-color: var(--blue); color: white; }
+
+/* Bar charts */
+.chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; }
+.column {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 0.75rem;
+}
+.bar { width: 100%; max-width: 24px; background: var(--blue); border-radius: 4px 4px 0 0; }
+.overview { gap: 2px; border-bottom: 1px solid var(--gray); border-top: 1px solid var(--gray); }
+.range { display: flex; justify-content: space-between; font-size: 0.75rem; }
+
+/* Heatmap: daily habits fill each column top to bottom, Monday first */
+.heatmap { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; }
+.heatmap.daily { grid-template-rows: repeat(7, auto); }
+.square { aspect-ratio: 1; border-radius: 3px; }
+.square.done { background: var(--blue); }
+.square.missed { background: var(--gray); }
+.square.untracked { border: 1px solid var(--gray); }
+
+table { width: 100%; text-align: left; font-size: 0.85rem; }
